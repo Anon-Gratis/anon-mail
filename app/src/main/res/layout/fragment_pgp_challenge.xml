@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/anon_black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="16dp">
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="@string/twofa_title" />
+
+        <TextView
+            android:id="@+id/accountLine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:textColor="@color/anon_green"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:singleLine="true"
+            android:ellipsize="middle" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/anon_mid"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/twofa_subtitle" />
+
+        <TextView
+            android:id="@+id/ciphertext"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:layout_marginBottom="12dp"
+            android:textColor="@color/anon_light"
+            android:textSize="10sp"
+            android:fontFamily="monospace"
+            android:background="@color/anon_darker"
+            android:textIsSelectable="true" />
+
+        <EditText
+            android:id="@+id/nonce"
+            style="@style/AnonField"
+            android:hint="@string/twofa_hint_nonce"
+            android:inputType="textCapCharacters|textNoSuggestions"
+            android:digits="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+            android:maxLength="32"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btnVerify"
+            style="@style/AnonBtn"
+            android:layout_width="match_parent"
+            android:layout_marginTop="6dp"
+            android:text="@string/twofa_btn_verify" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:padding="8dp"
+            android:textColor="@color/anon_mid"
+            android:textSize="11sp"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="2dp"
+            android:text="@string/twofa_footnote" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,126 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'gratis.anon.mail'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "gratis.anon.mail"
+        minSdk 23
+        targetSdk 35
+        versionCode 13
+        versionName "0.8.5"
+        resValue "string", "app_name", "Anon Mail"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+
+    splits {
+        abi {
+            enable false  // no native libs — single APK
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    if (file("signing.properties").exists()) {
+        Properties props = new Properties()
+        props.load(new FileInputStream(file("signing.properties")))
+        signingConfigs {
+            release {
+                storeFile file(props['keystore'])
+                storePassword props['keystore.password']
+                keyAlias props['keystore.alias']
+                keyPassword props['keystore.password']
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.release
+    }
+
+    // Jakarta Mail ships javax.activation duplicates; allow the package to merge.
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/INDEX.LIST',
+                'META-INF/io.netty.versions.properties',
+                'META-INF/MANIFEST.MF',
+                'META-INF/LICENSE.txt',
+                'META-INF/LICENSE.md',
+                'META-INF/NOTICE.txt',
+                'META-INF/NOTICE.md',
+                'META-INF/{AL2.0,LGPL2.1}',
+                // Bouncy Castle's bcpg + bcprov + bcutil ship duplicate META-INF
+                'META-INF/versions/9/OSGI-INF/MANIFEST.MF',
+                'META-INF/BC1024KE.DSA', 'META-INF/BC1024KE.SF',
+                'META-INF/BC2048KE.DSA', 'META-INF/BC2048KE.SF',
+                'META-INF/BCKEY.DSA',    'META-INF/BCKEY.SF'
+            ]
+            // Jakarta Mail needs these auto-discovery resources at runtime; pick
+            // first match when both android-mail + android-activation ship them.
+            pickFirsts += [
+                'META-INF/javamail.providers',
+                'META-INF/javamail.default.providers',
+                'META-INF/javamail.address.map',
+                'META-INF/javamail.default.address.map',
+                'META-INF/javamail.charset.map',
+                'META-INF/mailcap',
+                'META-INF/mailcap.default'
+            ]
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.fragment:fragment-ktx:1.8.4'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // Jakarta Mail (Android port, legacy but well-tested on Android).
+    // Provides javax.mail.* + IMAP/SMTP transports.
+    implementation 'com.sun.mail:android-mail:1.6.7'
+    implementation 'com.sun.mail:android-activation:1.6.7'
+
+    // EncryptedSharedPreferences — wraps Android Keystore for secure password
+    // persistence (we use AES256-GCM with key in hardware Keystore).
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+
+    // Coroutines for off-main-thread network IO
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+
+    // Bouncy Castle: OpenPGP encrypt / decrypt for inline-PGP messages.
+    implementation 'org.bouncycastle:bcpg-jdk18on:1.78.1'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.78.1'
+
+    // App lock: biometric prompt + foreground/background lifecycle tracking
+    implementation 'androidx.biometric:biometric:1.2.0-alpha05'
+    implementation 'androidx.lifecycle:lifecycle-process:2.8.4'
+
+    // Embedded Tor: same library Anon XMPP uses. Ships libtor.so + a Service
+    // that boots Tor and binds SOCKS5 on 127.0.0.1:9050.
+    implementation 'info.guardianproject:tor-android:0.4.8.16'
+    implementation 'info.guardianproject:jtorctl:0.4.5.7'
+}

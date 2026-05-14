@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/anon_black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/anon_black"
+            app:tabMode="fixed"
+            app:tabGravity="fill"
+            app:tabTextColor="@color/anon_mid"
+            app:tabSelectedTextColor="@color/anon_white"
+            app:tabIndicatorColor="@color/anon_white"
+            app:tabIndicatorHeight="2dp"
+            app:tabRippleColor="@color/anon_dim"
+            app:tabTextAppearance="@style/AnonTabText">
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_anon_gratis" />
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_manual" />
+        </com.google.android.material.tabs.TabLayout>
+
+        <!-- ────────── Tab 1: anon.gratis sign-in ────────── -->
+        <LinearLayout
+            android:id="@+id/panelAnon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="16dp">
+
+            <TextView
+                style="@style/SectionHeader"
+                android:text="@string/setup_title" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:textColor="@color/anon_mid"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/setup_blurb" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <EditText
+                    android:id="@+id/anonUsername"
+                    style="@style/AnonField"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:hint="@string/setup_hint_username"
+                    android:inputType="text|textNoSuggestions"
+                    android:digits="abcdefghijklmnopqrstuvwxyz0123456789._-"
+                    android:singleLine="true" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="@string/setup_username_suffix"
+                    android:textColor="@color/anon_green"
+                    android:textSize="13sp"
+                    android:fontFamily="monospace"
+                    android:letterSpacing="0.02" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/anonPassword"
+                style="@style/AnonField"
+                android:hint="@string/hint_password"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+
+            <EditText
+                android:id="@+id/anonDisplayName"
+                style="@style/AnonField"
+                android:hint="@string/setup_hint_display_name"
+                android:inputType="textPersonName"
+                android:singleLine="true" />
+
+            <Button
+                android:id="@+id/btnSaveAnon"
+                style="@style/AnonBtn"
+                android:layout_width="match_parent"
+                android:layout_marginTop="8dp"
+                android:text="@string/setup_btn_signin" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:padding="8dp"
+                android:textColor="@color/anon_mid"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/setup_footnote" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="8dp"
+                android:textColor="@color/anon_mid"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:text="@string/setup_need_invite" />
+        </LinearLayout>
+
+        <!-- ────────── Tab 2: manual IMAP/SMTP ────────── -->
+        <LinearLayout
+            android:id="@+id/panelManual"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="16dp"
+            android:visibility="gone">
+
+            <TextView
+                style="@style/SectionHeader"
+                android:text="// ACCOUNT" />
+
+            <EditText
+                android:id="@+id/email"
+                style="@style/AnonField"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress"
+                android:singleLine="true" />
+
+            <EditText
+                android:id="@+id/password"
+                style="@style/AnonField"
+                android:hint="@string/hint_password"
+                android:inputType="textPassword"
+                android:singleLine="true" />
+
+            <EditText
+                android:id="@+id/displayName"
+                style="@style/AnonField"
+                android:hint="@string/hint_display_name"
+                android:inputType="textPersonName"
+                android:singleLine="true" />
+
+            <TextView
+                style="@style/SectionHeader"
+                android:text="// IMAP (INCOMING)" />
+
+            <EditText
+                android:id="@+id/imapHost"
+                style="@style/AnonField"
+                android:hint="@string/hint_imap_host"
+                android:inputType="textUri"
+                android:singleLine="true" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <EditText
+                    android:id="@+id/imapPort"
+                    style="@style/AnonField"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:inputType="number"
+                    android:hint="@string/placeholder_993"
+                    android:singleLine="true" />
+
+                <CheckBox
+                    android:id="@+id/imapStartTls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="STARTTLS"
+                    android:textColor="@color/anon_white"
+                    android:fontFamily="monospace"
+                    android:textSize="11sp"
+                    android:buttonTint="@color/anon_white" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SectionHeader"
+                android:text="// SMTP (OUTGOING)" />
+
+            <EditText
+                android:id="@+id/smtpHost"
+                style="@style/AnonField"
+                android:hint="@string/hint_smtp_host"
+                android:inputType="textUri"
+                android:singleLine="true" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <EditText
+                    android:id="@+id/smtpPort"
+                    style="@style/AnonField"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:inputType="number"
+                    android:hint="@string/placeholder_465"
+                    android:singleLine="true" />
+
+                <CheckBox
+                    android:id="@+id/smtpStartTls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:text="STARTTLS"
+                    android:textColor="@color/anon_white"
+                    android:fontFamily="monospace"
+                    android:textSize="11sp"
+                    android:buttonTint="@color/anon_white" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnSaveManual"
+                style="@style/AnonBtn"
+                android:layout_width="match_parent"
+                android:text="@string/setup_btn_save_manual" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:padding="8dp"
+                android:textColor="@color/anon_mid"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:lineSpacingExtra="2dp"
+                android:text="@string/setup_footnote_manual" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

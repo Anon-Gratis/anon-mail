@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/anon_black"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
+
+    <TextView
+        android:id="@+id/headerLines"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/anon_light"
+        android:textSize="12sp"
+        android:fontFamily="monospace"
+        android:background="@color/anon_dim"
+        android:padding="12dp"
+        android:textIsSelectable="true"
+        android:layout_marginBottom="8dp"
+        android:lineSpacingExtra="2dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/anon_darker"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/anon_white"
+            android:textSize="13sp"
+            android:fontFamily="monospace"
+            android:textIsSelectable="true"
+            android:lineSpacingExtra="4dp" />
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnDecrypt"
+        style="@style/AnonBtn"
+        android:layout_width="match_parent"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        android:text="PGP DECRYPT" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="4dp">
+
+        <Button
+            android:id="@+id/btnReply"
+            style="@style/AnonBtn"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="REPLY" />
+
+        <Button
+            android:id="@+id/btnCopy"
+            style="@style/AnonBtn"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:text="COPY BODY" />
+    </LinearLayout>
+</LinearLayout>

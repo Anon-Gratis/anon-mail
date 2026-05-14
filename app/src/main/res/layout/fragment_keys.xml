@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/anon_black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="16dp">
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="// YOUR SECRET KEYS" />
+
+        <TextView
+            android:id="@+id/keysEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:textColor="@color/anon_mid"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:background="@color/anon_dim"
+            android:text="[ no key yet — import a passphrase-protected .asc file ]"
+            android:layout_marginBottom="8dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerKeys"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <Button
+                android:id="@+id/btnImportSecret"
+                style="@style/AnonBtn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="IMPORT SECRET KEY" />
+
+            <Button
+                android:id="@+id/btnDeleteSecret"
+                style="@style/AnonBtn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="DELETE ACTIVE"
+                android:enabled="false"
+                android:textColor="@color/anon_red" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionHeader"
+            android:text="// CONTACTS" />
+
+        <EditText
+            android:id="@+id/pubKeyInput"
+            style="@style/AnonField"
+            android:hint="Paste a public key block (BEGIN PGP PUBLIC KEY BLOCK…)"
+            android:minLines="3"
+            android:maxLines="6" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnImportContactPaste"
+                style="@style/AnonBtn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="IMPORT PASTED" />
+
+            <Button
+                android:id="@+id/btnImportContactFile"
+                style="@style/AnonBtn"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_marginStart="4dp"
+                android:text="IMPORT FILE" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/contactsEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="14dp"
+            android:textColor="@color/anon_mid"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:background="@color/anon_dim"
+            android:text="[ no contacts yet — paste or import a public key ]" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerContacts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+
+    </LinearLayout>
+</ScrollView>

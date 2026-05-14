@@ -1,0 +1,2 @@
+rootProject.name = 'AnonMail'
+include ':app'
