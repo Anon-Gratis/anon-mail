@@ -275,7 +275,7 @@ class MailClient(private val account: AccountStore.Account) {
 
     /**
      * Force all Jakarta Mail traffic for {@code protocolPrefix} through the
-     * embedded Tor SOCKS5 on 127.0.0.1:9050. Jakarta Mail uses Java's standard
+     * embedded Tor SOCKS5 (see TorBridge.SOCKS_HOST / SOCKS_PORT). Jakarta Mail uses Java's standard
      * Socks proxy support, which performs the DNS lookup remotely (SOCKS5
      * supports DOMAINNAME ATYP), so the mail server's hostname never leaks to
      * the device's DNS resolver.

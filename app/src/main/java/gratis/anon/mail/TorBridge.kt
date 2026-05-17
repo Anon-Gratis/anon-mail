@@ -43,8 +43,23 @@ object TorBridge {
     const val STATUS_STARTING = "STARTING"
     const val STATUS_STOPPING = "STOPPING"
 
-    /** SOCKS5 port the embedded Tor binds to on 127.0.0.1. */
-    const val SOCKS_PORT = 9050
+    /**
+     * SOCKS5 port the embedded Tor binds to on 127.0.0.1.
+     *
+     * Per-app port to avoid collisions when multiple Anon-Tor apps run on the
+     * same device — they all embed info.guardianproject:tor-android which
+     * defaults to 9050, so whichever app launches first wins the port and the
+     * rest fail silently with EADDRINUSE (tor binary exits, never broadcasts
+     * STATUS_ON, the host app blocks forever waiting on a circuit).
+     *
+     * Assignments (keep in sync with the other Anon-Tor apps):
+     *   Anon XMPP        → 9050   (legacy default, unchanged)
+     *   Anon Mail        → 9150   (this app)
+     *   Anon Mumble      → 9250
+     *   Anon WhistleBlower → 9450
+     *   Anon Social      → 9550
+     */
+    const val SOCKS_PORT = 9150
     const val SOCKS_HOST = "127.0.0.1"
 
     @Volatile var status: String = "UNKNOWN"
@@ -58,12 +73,16 @@ object TorBridge {
 
     fun start(context: Context) {
         if (connection != null) return  // already started
+        // Override the AAR's default 9050 BEFORE the service starts. TorService
+        // reads its socksPort static field when generating torrc, so this must
+        // happen pre-bindService. See SOCKS_PORT KDoc for the cross-app plan.
+        org.torproject.jni.TorService.socksPort = SOCKS_PORT
         installStatusReceiver(context.applicationContext)
         Handler(Looper.getMainLooper()).postDelayed({
             try {
                 val conn = object : ServiceConnection {
                     override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
-                        Log.d(AnonMailApp.TAG, "embedded Tor bound: $name")
+                        Log.d(AnonMailApp.TAG, "embedded Tor bound: $name (SOCKS $SOCKS_PORT)")
                     }
                     override fun onServiceDisconnected(name: ComponentName?) {
                         Log.w(AnonMailApp.TAG, "embedded Tor disconnected: $name")
@@ -74,7 +93,7 @@ object TorBridge {
                 val ok = context.applicationContext.bindService(
                     intent, conn, Context.BIND_AUTO_CREATE
                 )
-                Log.d(AnonMailApp.TAG, "embedded Tor bindService -> $ok")
+                Log.d(AnonMailApp.TAG, "embedded Tor bindService -> $ok (SOCKS $SOCKS_PORT)")
             } catch (t: Throwable) {
                 Log.e(AnonMailApp.TAG, "could not bind embedded Tor", t)
             }
