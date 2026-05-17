@@ -73,9 +73,17 @@ object TorBridge {
 
     fun start(context: Context) {
         if (connection != null) return  // already started
-        // Override the AAR's default 9050 BEFORE the service starts. TorService
-        // reads its socksPort static field when generating torrc, so this must
-        // happen pre-bindService. See SOCKS_PORT KDoc for the cross-app plan.
+        // Pre-write the user torrc with our per-app SOCKSPort BEFORE bindService.
+        // tor-android's setDefaultProxyPorts() hardcodes "SOCKSPort 9050" (or
+        // "auto" when 9050 is taken) into torrc-defaults and does NOT honor
+        // TorService.socksPort — that field is a read-back populated by
+        // getSocksPort(), not a config knob. Tor parses torrc AFTER
+        // torrc-defaults and SOCKSPort directives are additive, so writing
+        // "SOCKSPort 9150" to torrc opens our per-app port alongside whatever
+        // the defaults gave us. (Diagnosed 2026-05-17 on Anon Social.)
+        writeUserTorrc(context.applicationContext)
+        // Set the static field too so anything that calls getSocksPort()
+        // reads back our port rather than 0.
         org.torproject.jni.TorService.socksPort = SOCKS_PORT
         installStatusReceiver(context.applicationContext)
         Handler(Looper.getMainLooper()).postDelayed({
@@ -98,6 +106,17 @@ object TorBridge {
                 Log.e(AnonMailApp.TAG, "could not bind embedded Tor", t)
             }
         }, 2000L)
+    }
+
+    private fun writeUserTorrc(ctx: Context) {
+        try {
+            val torrc = org.torproject.jni.TorService.getTorrc(ctx)
+            torrc.parentFile?.mkdirs()
+            torrc.writeText("SOCKSPort $SOCKS_PORT\n")
+            Log.d(AnonMailApp.TAG, "wrote user torrc → $torrc with SOCKSPort $SOCKS_PORT")
+        } catch (t: Throwable) {
+            Log.e(AnonMailApp.TAG, "failed to write user torrc", t)
+        }
     }
 
     private fun installStatusReceiver(ctx: Context) {
